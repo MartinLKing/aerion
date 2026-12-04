@@ -294,3 +294,13 @@ Only the composer's own title bar button asked. Closing through Windows (native 
 - A draft still uploading is finished in the background after the window disappears, for up to 20 seconds. If that isn't enough it stays in the local database and is uploaded at the next start.
 - When Emailio itself is closed, open composers save their draft and then close. They used to close after a second without saving.
 - "Keep editing" restarts the autosave that asking had cancelled.
+
+## Calendar warns when it can't sync, and retries unsent events
+
+When Google Calendar sign-in expired (every 7 days while the Google Cloud app is in Testing), new events were saved in Emailio only and nothing said so. Upstream only shows a calendar's last error inside Calendar settings, and gives each unsent change 3 tries and then never again, so even signing in again didn't send them.
+
+- **Warning anywhere in the app:** when a calendar's sync fails, a warning appears once with "Sign in again" (expired sign-in) or "Try again", plus "Open calendar". Saving an event that the server didn't take says so too, naming the event, also from "Add to calendar" in an email. Repeated failures every sync don't repeat the warning; it comes back only after the calendar has worked again.
+- **Banner in the calendar view:** stays at the top while a calendar is failing or has unsent changes, listing up to three of them, with the same Sign in again / Try again button.
+- **Unsent changes are retried:** after a sync where every calendar of the account worked, changes that gave up because of a network or sign-in failure get new tries and are sent. Changes the server refused are not retried. Signing in again (banner, warning or Calendar settings) syncs straight away.
+- **Calendar syncs from startup:** the warning check starts the calendar's background sync (and reminders) about 8 seconds after Emailio opens. Upstream only started them once the Calendar view or "Add to calendar" was used.
+- New: `extensions/calendar/backend/pending_status.go` (with tests), `extensions/calendar/frontend/stores/syncHealth.svelte.ts`, `SyncHealthBanner.svelte`, `frontend/src/lib/components/calendar/CalendarSyncWatcher.svelte`. Changed: `sync.go` (retry before sending queued changes), `CalendarPane.svelte` (banner; its "will sync when you're back online" toast is replaced by the watcher's), `CalendarSettingsDialog.svelte` (sync after Reauthorize). New labels are English only.

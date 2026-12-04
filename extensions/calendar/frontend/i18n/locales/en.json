@@ -12,6 +12,21 @@
       "queued": "Saved — will sync when you're back online.",
       "conflict": "This event was changed on the server. Please open it and re-apply your edit."
     },
+    "syncHealth": {
+      "signInToast": "Calendar sign-in expired for {name}. Events can't be sent to it or received until you sign in again.",
+      "errorToast": "Calendar sync failed for {name}: {error}",
+      "queuedToast": "\"{title}\" was saved in Emailio but not sent to {name} yet.",
+      "queuedToastSignIn": "\"{title}\" was saved in Emailio but not sent to {name}: the sign-in has expired.",
+      "reauthorize": "Sign in again",
+      "openCalendar": "Open calendar",
+      "reauthorized": "Signed in again. Sending waiting changes…",
+      "reauthFailed": "Sign-in failed: {message}",
+      "bannerSignIn": "Sign-in expired for {name}. Changes aren't being sent to it or received.",
+      "bannerError": "Sync failed for {name}.",
+      "bannerUnsent": "Not sent yet: {titles}",
+      "retry": "Try again",
+      "untitled": "(no title)"
+    },
     "drag": {
       "errorSave": "Failed to save event: {message}",
       "recurringHint": "Drag is not available for recurring events. Use the detail view to edit."

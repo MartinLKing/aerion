@@ -289,6 +289,14 @@ func (s *Syncer) syncSourceInner(ctx context.Context, sourceID string) error {
 	// on partial failure so a single bad calendar doesn't block offline edits
 	// for the rest of the source.
 	if s.queue != nil {
+		// Emailio: every calendar synced, so the server is reachable and
+		// sign-in works. Give changes that gave up while it wasn't (expired
+		// Google sign-in, offline) new tries. See pending_status.go.
+		if len(failed) == 0 {
+			if n, err := s.queue.RetryTransportFailures(sourceID); err == nil && n > 0 && s.log != nil {
+				s.log.Info(fmt.Sprintf("calendar: retrying %d queued change(s) for source %s", n, src.Name))
+			}
+		}
 		_ = s.queue.Drain(ctx, sourceID)
 	}
 

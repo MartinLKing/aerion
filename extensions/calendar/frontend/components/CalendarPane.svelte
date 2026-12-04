@@ -23,6 +23,7 @@
   import AgendaView from './views/AgendaView.svelte'
   import EventDetail from './EventDetail.svelte'
   import EventComposerDialog from './EventComposerDialog.svelte'
+  import SyncHealthBanner from './SyncHealthBanner.svelte'
   import { calendarSources } from '$extensions/calendar/frontend/stores/calendarSources.svelte'
   import { calendarView } from '$extensions/calendar/frontend/stores/calendarView.svelte'
   import { events } from '$extensions/calendar/frontend/stores/events.svelte'
@@ -61,9 +62,8 @@
     unsubWriteConflict = EventsOn('calendar:write-conflict', () => {
       toasts.error($_('calendar.write.conflict'))
     })
-    unsubWriteQueued = EventsOn('calendar:write-queued', () => {
-      toasts.info($_('calendar.write.queued'))
-    })
+    // Emailio: calendar:write-queued is announced by CalendarSyncWatcher
+    // (always mounted), which says why the event wasn't sent.
 
     // Initial drain: a notification click that switched the rail to us
     // stashed its path in the buffer before our mount. Handle it now.
@@ -190,6 +190,7 @@
   <CalendarSidebar onOpenSettings={openSettings} />
   <div class="flex-1 flex flex-col min-w-0 bg-background">
     <ViewSwitcher />
+    <SyncHealthBanner />
     {#if calendarView.viewKind === 'month'}<MonthView />{/if}
     {#if calendarView.viewKind === 'week'}<WeekView />{/if}
     {#if calendarView.viewKind === 'day'}<DayView />{/if}

@@ -75,6 +75,8 @@ export function Calendar_ListGoogleCalendarsForAccount(arg1:string):Promise<Arra
 
 export function Calendar_ListMicrosoftCalendarsForAccount(arg1:string):Promise<Array<backend.MicrosoftCalendarChoice>>;
 
+export function Calendar_ListPendingWrites():Promise<Array<backend.PendingWrite>>;
+
 export function Calendar_ListSources():Promise<Array<backend.Source>>;
 
 export function Calendar_LogFrontend(arg1:string,arg2:string):Promise<void>;

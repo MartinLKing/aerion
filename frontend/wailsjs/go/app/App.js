@@ -110,6 +110,10 @@ export function Calendar_ListMicrosoftCalendarsForAccount(arg1) {
   return window['go']['app']['App']['Calendar_ListMicrosoftCalendarsForAccount'](arg1);
 }
 
+export function Calendar_ListPendingWrites() {
+  return window['go']['app']['App']['Calendar_ListPendingWrites']();
+}
+
 export function Calendar_ListSources() {
   return window['go']['app']['App']['Calendar_ListSources']();
 }

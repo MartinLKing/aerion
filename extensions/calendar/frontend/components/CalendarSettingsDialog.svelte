@@ -528,7 +528,7 @@
                     busyLabel={$_('calendar.settings.addGoogleGranting')}
                     providerIcon
                     class="h-8"
-                    onSuccess={() => { toasts.success($_('account.oauthReauthorized')); void calendarSources.load() }}
+                    onSuccess={() => { toasts.success($_('account.oauthReauthorized')); void calendarSources.syncSource(src.id) }}
                     onError={(m) => toasts.error($_('calendar.settings.addGoogleConsentFailed', { values: { message: m } }))}
                   />
                 {/if}

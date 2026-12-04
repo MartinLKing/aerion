@@ -1458,6 +1458,32 @@ export namespace backend {
 	}
 	
 	
+	export class PendingWrite {
+	    sourceId: string;
+	    calendarId: string;
+	    eventId?: string;
+	    op: string;
+	    summary: string;
+	    dtstartUnix: number;
+	    attempt: number;
+	    lastError?: string;
+	
+	    static createFrom(source: any = {}) {
+	        return new PendingWrite(source);
+	    }
+	
+	    constructor(source: any = {}) {
+	        if ('string' === typeof source) source = JSON.parse(source);
+	        this.sourceId = source["sourceId"];
+	        this.calendarId = source["calendarId"];
+	        this.eventId = source["eventId"];
+	        this.op = source["op"];
+	        this.summary = source["summary"];
+	        this.dtstartUnix = source["dtstartUnix"];
+	        this.attempt = source["attempt"];
+	        this.lastError = source["lastError"];
+	    }
+	}
 	
 	
 	export class ResizedContactPhoto {

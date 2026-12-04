@@ -10,6 +10,7 @@
   import Composer from './lib/components/composer/Composer.svelte'
   import ToastContainer from './lib/components/ui/toast/ToastContainer.svelte'
   import IcsOpenHandler from './lib/components/calendar/IcsOpenHandler.svelte'
+  import CalendarSyncWatcher from './lib/components/calendar/CalendarSyncWatcher.svelte'
   import SpellSuggestionMenu from './lib/spellcheck/SpellSuggestionMenu.svelte'
   import TermsDialog from './lib/components/TermsDialog.svelte'
   import OAuthMissingDialog from './lib/components/OAuthMissingDialog.svelte'
@@ -1734,6 +1735,7 @@
 <!-- Toast notifications -->
 <ToastContainer />
 <IcsOpenHandler />
+<CalendarSyncWatcher />
 
 <!-- Spellcheck right-click suggestion menu (composer) -->
 <SpellSuggestionMenu />
